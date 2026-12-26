@@ -39,8 +39,8 @@ impl Window {
         fs::create_dir_all(&folder).unwrap();
         fs::create_dir_all(config::config_dir()).unwrap();
         // "auto" would ask the desktop.
-        let settings = r#"{"theme": "dark"}"#;
-        fs::write(config::config_dir().join("settings.json"), settings).unwrap();
+        let settings = "theme = \"dark\"\n";
+        fs::write(config::config_dir().join("settings.toml"), settings).unwrap();
         let config = Config::load();
         let fonts = theme::load_fonts(&config.settings);
         let mut window = Window {
@@ -601,15 +601,15 @@ fn a_long_autosave_delay_is_bridged_by_the_recovery_file() {
 #[test]
 fn settings_stay_a_link_and_damaged_state_is_kept() {
     let mut w = Window::new("links");
-    let settings = config::config_dir().join("settings.json");
-    let real = w.folder.join("dotfile.json");
+    let settings = config::config_dir().join("settings.toml");
+    let real = w.folder.join("dotfile.toml");
     fs::rename(&settings, &real).unwrap();
     std::os::unix::fs::symlink(&real, &settings).unwrap();
     let wrap = w.app.config.settings.line_wrap;
     w.run("toggle-wrap");
     assert!(fs::symlink_metadata(&settings).unwrap().is_symlink());
     let text = fs::read_to_string(&real).unwrap();
-    assert!(text.contains(&format!("\"line_wrap\": {}", !wrap)));
+    assert!(text.contains(&format!("line_wrap = {}", !wrap)));
 
     let state = config::state_dir().join("state.json");
     fs::create_dir_all(config::state_dir()).unwrap();
@@ -618,6 +618,32 @@ fn settings_stay_a_link_and_damaged_state_is_kept() {
     let kept = fs::read_to_string(state.with_extension("json.broken")).unwrap();
     assert_eq!(kept, "{oops");
     assert!(fs::read_to_string(&state).unwrap().contains("width"));
+}
+
+#[test]
+fn settings_json_of_older_versions_is_taken_over() {
+    let mut w = Window::new("old-settings");
+    let dir = config::config_dir();
+    let (new, old) = (dir.join("settings.toml"), dir.join("settings.json"));
+    fs::remove_file(&new).unwrap();
+
+    fs::write(&old, "{oops").unwrap();
+    w.run("toggle-wrap");
+    assert_eq!(w.asks(), Some("Configuration problem, using defaults"));
+    assert!(!new.exists(), "it can still be repaired");
+    w.app.dialogs.clear();
+
+    let json = r#"{"theme": "light", "tab_width": 7}"#;
+    fs::write(&old, json).unwrap();
+    w.run("toggle-wrap");
+    assert_eq!(w.asks(), None);
+    let text = fs::read_to_string(&new).unwrap();
+    assert!(text.contains("theme = \"light\"") && text.contains("tab_width = 7"));
+    assert!(text.contains("line_wrap = false"), "{text}");
+    assert_eq!(fs::read_to_string(&old).unwrap(), json, "left alone");
+
+    fs::write(&old, r#"{"tab_width": 2}"#).unwrap();
+    assert_eq!(Config::load().settings.tab_width, 7, "only once");
 }
 
 #[test]
@@ -644,8 +670,8 @@ fn documents_with_any_name_are_remembered() {
 #[test]
 fn a_wrong_shortcut_is_reported_once() {
     let mut w = Window::new("wrong-key");
-    let json = r#"{"theme": "dark", "shortcuts": {"save": "Ctrl+Nothing"}}"#;
-    fs::write(config::config_dir().join("settings.json"), json).unwrap();
+    let text = "theme = \"dark\"\n[shortcuts]\nsave = \"Ctrl+Nothing\"\n";
+    fs::write(config::config_dir().join("settings.toml"), text).unwrap();
     w.run("toggle-wrap");
     assert_eq!(
         w.asks(),

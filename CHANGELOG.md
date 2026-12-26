@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+- Settings are in `settings.toml`, with a comment for each that needs one. The values of an existing
+  `settings.json` are taken over at the first start, and that file is left alone. Themes stay JSON.
+
 ## 0.1.1
 
 ### Added

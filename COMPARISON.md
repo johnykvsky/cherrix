@@ -19,7 +19,7 @@
 | **Built-in encryption** | None | Password-protected 7-Zip archive containers (`.ctx` / `.ctz`) |
 | **Deleted notes** | Built-in per-document **Trash** with restore | Immediate removal from tree (recoverable via undo or backup files) |
 | **Shared / mirrored nodes** | Not supported (every node is independent) | Supported (`master_id` shared nodes) |
-| **Configuration** | JSON files (`settings.json`, `themes/*.json`) | GUI Preferences dialog + `config.cfg` |
+| **Configuration** | Text files (`settings.toml`, `themes/*.json`) | GUI Preferences dialog + `config.cfg` |
 | **Import / Export** | Export to `.txt`, `.md`, `.json`; external `.ctb` converter script | Built-in import/export for HTML, PDF, Markdown, Plain Text, Zim, Tomboy, Leo, etc. |
 | **5 000-note startup (60 MB)**, cherrust 0.0.1 with GTK 4 | ~274 ms, 1 process (~76 MB RSS) | ~1 180 ms, 4 processes (~116 MB RSS) |
 
@@ -69,11 +69,11 @@
 
 ## 5. Configuration, Theming, and UI
 
-- **JSON configuration instead of a Preferences GUI:** CherryTree provides a multi-tabbed Preferences window stored in `config.cfg`. cherrust keeps the UI minimal and stores all settings and keybindings in human-readable JSON under XDG directories:
-  - `~/.config/cherrust/settings.json` — fonts, editor options, autosave, backups, file watching, and customizable keyboard shortcuts.
+- **Text configuration instead of a Preferences GUI:** CherryTree provides a multi-tabbed Preferences window stored in `config.cfg`. cherrust keeps the UI minimal and stores all settings and keybindings in human-readable TOML and JSON files under XDG directories:
+  - `~/.config/cherrust/settings.toml` — fonts, editor options, autosave, backups, file watching, and customizable keyboard shortcuts.
   - `~/.config/cherrust/themes/*.json` — 13-color theme definitions (`dark`, `light`, `"auto"` to follow the desktop dark/light preference, or custom theme files).
   - `~/.local/state/cherrust/` — window geometry, split pane width, recent files (`recent.json`), and per-document expanded/selected nodes (`state.json`).
-- **Quick exit on `Esc`:** By default (`"close_on_escape": true`), pressing `Esc` when no menu, dialog, or find bar is open saves (or prompts if unsaved) and closes the app—handy for scratchpad workflows.
+- **Quick exit on `Esc`:** By default (`close_on_escape = true`), pressing `Esc` when no menu, dialog, or find bar is open saves (or prompts if unsaved) and closes the app—handy for scratchpad workflows.
 
 ---
 

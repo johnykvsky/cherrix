@@ -1,0 +1,96 @@
+# Settings of cherrust. Edits apply at the next start, or when a view option is
+# toggled. The app changes single values here and leaves your comments alone.
+
+# "dark", "light", "auto" (follow the system) or the name of a file in the
+# themes folder, without ".json".
+theme = "dark"
+
+editor_font = "Monospace"
+editor_font_size = 11
+tree_font = "Sans"
+tree_font_size = 10
+# Pixels above and below each tree row.
+tree_row_spacing = 5
+# "stars" (filled for notes with subnotes), "type" or "none".
+tree_icons = "stars"
+
+line_wrap = true
+line_numbers = true
+highlight_current_line = true
+auto_indent = true
+# Enter continues "- ", "1. " and "- [ ] " lists (not in JSON notes).
+continue_lists = true
+tab_width = 4
+spaces_instead_of_tabs = true
+
+toolbar = true
+# Esc closes the app, when nothing else needs the key.
+close_on_escape = true
+# Show a tray icon, and let Esc hide the window there.
+minimize_to_tray = false
+reopen_last_document = true
+
+# Save changes shortly after they are made, and on quit.
+autosave = false
+autosave_delay_seconds = 1
+# Reload the document when another program changes it.
+watch_file = false
+# Number of backup copies, 0 turns backups off.
+backups = 3
+
+# "<Control>s" and "Ctrl+S" are the same. "" means no key.
+[shortcuts]
+new = ""
+open = "<Control>o"
+save = "<Control>s"
+save-as = "<Control><Shift>s"
+export-node = ""
+export-subtree = ""
+export-all = ""
+import-recovery = ""
+clear-recent = ""
+quit = "<Control>q"
+undo = "<Control>z"
+redo = "<Control>y"
+delete-line = "<Control>k"
+duplicate-line = "<Control>d"
+line-up = "<Alt>Up"
+line-down = "<Alt>Down"
+add-node = "<Control>n"
+add-subnode = "<Control><Shift>n"
+duplicate-node = "<Control><Shift>d"
+node-properties = "F2"
+delete-node = ""
+trash = ""
+node-up = "<Shift><Alt>Up"
+node-down = "<Shift><Alt>Down"
+node-left = "<Shift><Alt>Left"
+node-right = "<Shift><Alt>Right"
+undo-move = ""
+expand-all = "<Control><Shift>e"
+collapse-all = "<Control><Shift>l"
+find = "<Control>f"
+replace = "<Control>h"
+find-all = "<Control><Shift>f"
+find-next = "F3"
+find-previous = "F4"
+find-names = "<Control>t"
+jump = "<Control><Shift>g"
+toggle-tree = "F9"
+toggle-focus = "<Control>Tab"
+toggle-wrap = "<Alt>z"
+toggle-line-numbers = ""
+theme-auto = ""
+theme-light = ""
+theme-dark = ""
+toggle-autosave = ""
+toggle-watch = ""
+toggle-toolbar = ""
+icons-stars = ""
+icons-type = ""
+icons-none = ""
+zoom-in = "<Control>plus"
+zoom-out = "<Control>minus"
+zoom-reset = "<Control>0"
+open-config = ""
+about = ""

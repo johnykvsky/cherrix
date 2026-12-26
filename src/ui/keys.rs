@@ -1,4 +1,4 @@
-//! Shortcuts from settings.json, which are in GTK's notation.
+//! Shortcuts from settings.toml, which are in GTK's notation.
 
 use cherrust::core::config::{SHORTCUTS, Settings, default_shortcut};
 use eframe::egui::{Key, Modifiers};
@@ -89,7 +89,7 @@ pub fn all(s: &Settings) -> (Vec<(Combo, &'static str)>, Vec<String>) {
                 key => key,
             };
             problems.push(format!(
-                "settings.json: the shortcut \"{written}\" for \"{action}\" is not a known key. \
+                "settings.toml: the shortcut \"{written}\" for \"{action}\" is not a known key. \
                  Used instead: {used}"
             ));
         }

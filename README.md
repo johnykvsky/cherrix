@@ -26,7 +26,7 @@ See [how the two differ](COMPARISON.md).
 - Jump to a note by name (Ctrl+T)
 - Lists and to-dos that continue on Enter
 - Export a note, a subtree or the whole document to `.txt`, `.md` and `.json` files
-- Light and dark themes (or follow the system), settings and shortcuts in JSON
+- Light and dark themes (or follow the system), settings and shortcuts in TOML
 - One SQLite file per document, optional autosave, crash recovery and automatic backups
 
 ## Benchmark: cherrust and CherryTree
@@ -120,7 +120,7 @@ your desktop. Most desktops install both.
   item ends the list, Shift+Enter is a plain newline.
 - Esc closes the app, saving first (or asking, with autosave off). If the find bar, a menu or a
   dialog is open, Esc closes that instead.
-- With `"minimize_to_tray": true`, Esc hides the window and the app keeps running. Click the tray
+- With `minimize_to_tray = true`, Esc hides the window and the app keeps running. Click the tray
   icon to bring it back. Unsaved changes stay unsaved, unless autosave is on. The close button and
   Ctrl+Q still quit. Without a system tray (GNOME needs the AppIndicator extension), Esc closes the
   app as usual. Wayland cannot hide windows, so with this setting the app runs through XWayland.
@@ -131,7 +131,7 @@ your desktop. Most desktops install both.
 ## Settings
 | Path | Content |
 |------|---------|
-| `~/.config/cherrust/settings.json` | theme, fonts, editing options, autosave, backups, shortcuts |
+| `~/.config/cherrust/settings.toml` | theme, fonts, editing options, autosave, backups, shortcuts |
 | `~/.config/cherrust/themes/*.json` | `light` and `dark` |
 | `~/.local/state/cherrust/` | window size, recent documents, expanded notes |
 
@@ -147,7 +147,10 @@ your desktop. Most desktops install both.
 
 Edits to the file apply at the next start, or when you toggle a view option. Shortcuts are written
 as `"<Control>s"` or `"Ctrl+S"`; one that makes no sense is reported, and the default used. The file
-may be a link, for example to your dotfiles.
+may be a link, for example to your dotfiles. The app keeps your comments in it.
+
+Versions up to 0.1.1 used `settings.json`. If there is no `settings.toml`, it is made from that file
+at the start; the old file is left alone and can be deleted.
 
 A note's undo history has up to 100 steps, fewer for notes of more than 200 KB.
 
