@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.2
 
 ### Changed
 - Settings are in `settings.toml`, with a comment for each that needs one. The values of an existing

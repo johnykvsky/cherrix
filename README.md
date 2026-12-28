@@ -76,6 +76,18 @@ runs (December 2026):
 
 It starts faster and needs fewer libraries, but uses more memory and is slower in very large notes.
 
+## Download
+
+[Releases](https://github.com/johnykvsky/cherrust/releases) have a build for x86-64, made on Ubuntu
+24.04: it needs glibc 2.39 or newer, SQLite, and OpenGL. To install it for the current user, with
+`~/.local/bin` in your `PATH`:
+
+```sh
+tar -xzf cherrust-*-linux-x86_64.tar.gz -C ~/.local --strip-components=1
+update-mime-database ~/.local/share/mime
+update-desktop-database ~/.local/share/applications
+```
+
 ## Build and install
 
 Needs Rust 1.95 or newer and SQLite, and OpenGL to run. Developed and tested on Manjaro with X11

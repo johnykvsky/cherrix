@@ -22,15 +22,7 @@ jobs:
       - name: Install Rust
         run: rustup toolchain install stable --profile minimal --component clippy,rustfmt && rustup default stable
 
-      - name: Cache
-        uses: actions/cache@v6
-        with:
-          path: |
-            ~/.cargo/registry/index
-            ~/.cargo/registry/cache
-            target
-          key: check-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
-          restore-keys: check-${{ runner.os }}-
+      - uses: Swatinem/rust-cache@v2
 
       # The same commands as `make check` on your computer.
       - name: Formatting and clippy
@@ -55,15 +47,7 @@ jobs:
           version=$(sed -n 's/^rust-version = "\(.*\)"/\1/p' Cargo.toml)
           rustup toolchain install "$version" --profile minimal && rustup default "$version"
 
-      - name: Cache
-        uses: actions/cache@v6
-        with:
-          path: |
-            ~/.cargo/registry/index
-            ~/.cargo/registry/cache
-            target
-          key: minimum-${{ runner.os }}-${{ hashFiles('Cargo.toml', 'Cargo.lock') }}
-          restore-keys: minimum-${{ runner.os }}-
+      - uses: Swatinem/rust-cache@v2
 
       - name: Check
         run: cargo check --locked
