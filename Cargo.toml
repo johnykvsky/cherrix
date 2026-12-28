@@ -26,7 +26,7 @@ toml_edit = { version = "0.25.22", default-features = false, features = ["displa
 # title bar on GNOME Wayland.
 winit = { version = "0.30", default-features = false, features = ["wayland-csd-adwaita", "x11"] }
 # The tray icon, and the light or dark preference of the desktop.
-zbus = { version = "6.8", default-features = false, features = ["default-rt", "service"] }
+zbus = { version = "6.9", default-features = false, features = ["default-rt", "service"] }
 
 [lints.clippy]
 type_complexity = "allow"
