@@ -425,6 +425,8 @@ impl Editor {
                         };
                         field
                             .id(id)
+                            // A note shown for the first time starts at the top.
+                            .cursor_at_end(false)
                             .layouter(&mut layouter)
                             .frame(Frame::NONE.inner_margin(Margin {
                                 left: MARGIN as i8,

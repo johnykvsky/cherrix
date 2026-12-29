@@ -345,6 +345,21 @@ fn opening_a_document_focuses_the_text_or_the_empty_tree() {
     assert!(w.in_text());
 }
 
+/// egui would put the cursor at the end and scroll there.
+#[test]
+fn an_opened_document_starts_at_the_top() {
+    let mut w = Window::new("open-top");
+    let (path, _) = w.document("a.crb", &["one"]);
+    w.event(Event::Paste("line\n".repeat(500)));
+    w.run("save");
+    w.app.open(&path);
+    w.settle();
+    assert!(w.in_text());
+    assert_eq!(w.app.editor.position, (1, 1));
+    w.type_text("first ");
+    assert!(w.text().starts_with("first line\n"));
+}
+
 #[test]
 fn node_properties_return_the_focus_to_where_it_was() {
     let mut w = Window::new("focus-properties");

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3
+
+### Fixed
+- A long note is shown from the top when its document opens. It scrolled to the end.
+
 ## 0.1.2
 
 ### Changed
