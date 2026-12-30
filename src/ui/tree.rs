@@ -2,8 +2,8 @@
 
 use super::App;
 use super::theme;
-use cherrust::core::config::{Settings, TreeIcons};
-use cherrust::core::doc::{Doc, Kind, ROOT};
+use cherrix::core::config::{Settings, TreeIcons};
+use cherrix::core::doc::{Doc, Kind, ROOT};
 use eframe::egui::{
     Align2, EventFilter, Id, Key, Rect, ScrollArea, Sense, Shape, Stroke, StrokeKind, Ui, pos2,
     vec2,

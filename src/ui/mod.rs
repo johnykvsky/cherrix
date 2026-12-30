@@ -18,9 +18,9 @@ mod tray_icon;
 mod tree;
 mod window;
 
-use cherrust::core::cli::{self, Start};
-use cherrust::core::config::{self, Config, DocState};
-use cherrust::core::doc::{Doc, Error, Kind, Props, ROOT, Recovery};
+use cherrix::core::cli::{self, Start};
+use cherrix::core::config::{self, Config, DocState};
+use cherrix::core::doc::{Doc, Error, Kind, Props, ROOT, Recovery};
 use dialogs::{Answer, Dialog};
 use editor::Editor;
 use eframe::egui::{self, Context, Popup, ViewportBuilder, ViewportCommand};
@@ -35,8 +35,8 @@ use theme::Colors;
 use tree::Tree;
 
 /// Also the name of the .desktop file, so that desktops find the icon.
-const APP_ID: &str = "io.github.cherrust";
-const ICON: &[u8] = include_bytes!("../../data/io.github.cherrust.png");
+const APP_ID: &str = "io.github.cherrix";
+const ICON: &[u8] = include_bytes!("../../data/io.github.cherrix.png");
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 
 const CHECK_EVERY: Duration = Duration::from_secs(2);
@@ -51,11 +51,11 @@ pub fn run() -> eframe::Result {
             return Ok(());
         }
         Ok(Start::Version) => {
-            println!("cherrust {VERSION}");
+            println!("cherrix {VERSION}");
             return Ok(());
         }
         Err(problem) => {
-            eprintln!("cherrust: {problem}\n\n{}", cli::HELP);
+            eprintln!("cherrix: {problem}\n\n{}", cli::HELP);
             std::process::exit(2);
         }
     };
@@ -64,7 +64,7 @@ pub fn run() -> eframe::Result {
     let fonts = theme::load_fonts(&config.settings);
     let state = config::load_state();
     let mut viewport = ViewportBuilder::default()
-        .with_title("cherrust")
+        .with_title("cherrix")
         .with_app_id(APP_ID)
         .with_inner_size([state.width as f32, state.height as f32])
         .with_maximized(state.maximized);
@@ -86,7 +86,7 @@ pub fn run() -> eframe::Result {
     // Wayland cannot bring a hidden window back.
     let can_hide = !on_wayland() || options.event_loop_builder.is_some();
     eframe::run_native(
-        "cherrust",
+        "cherrix",
         options,
         Box::new(move |cc| {
             let mut app = App::new(&cc.egui_ctx, config, fonts);
@@ -463,11 +463,11 @@ impl App {
                 let folder = path.parent().map(short_path).unwrap_or_default();
                 let node = self.editor.node();
                 self.path_shown = node.map(|n| d.breadcrumb(n)).unwrap_or_default();
-                format!("{mark}{name} ({folder}) — cherrust {VERSION}")
+                format!("{mark}{name} ({folder}) — cherrix {VERSION}")
             }
             None => {
                 self.path_shown = "No document: use File → New or Open".into();
-                format!("cherrust {VERSION}")
+                format!("cherrix {VERSION}")
             }
         };
         if title != self.title {

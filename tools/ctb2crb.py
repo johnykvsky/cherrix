@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Convert a CherryTree SQLite document (.ctb) to a cherrust document (.crb).
+"""Convert a CherryTree SQLite document (.ctb) to a cherrix document (.crb).
 
 Needs only Python 3.8+ built with SQLite 3.37+. The .ctb file is only read.
 
@@ -17,7 +17,7 @@ import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
 
-# Must match cherrust/src/core/doc.rs.
+# Must match cherrix/src/core/doc.rs.
 APPLICATION_ID = 0x43524231
 VERSION = 1
 SCHEMA = """
@@ -146,7 +146,7 @@ def merge(text, objects):
 
 
 def read_content(db, node_id, has_times, report):
-    """The properties and text of one CherryTree node, in cherrust terms."""
+    """The properties and text of one CherryTree node, in cherrix terms."""
     times = "ts_creation, ts_lastsave" if has_times else "0, 0"
     row = db.execute(
         f"SELECT name, txt, syntax, tags, is_ro, is_richtxt, {times} FROM node WHERE node_id=?",
@@ -198,7 +198,7 @@ def convert(source, target):
     new.executescript(SCHEMA)
     new.execute(f"PRAGMA application_id={APPLICATION_ID}")
     new.execute(f"PRAGMA user_version={VERSION}")
-    queue = [(0, None)]  # (CherryTree id, cherrust id)
+    queue = [(0, None)]  # (CherryTree id, cherrix id)
     seen = set()
     next_id = 1
     with new:

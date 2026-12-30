@@ -10,7 +10,9 @@ use std::path::{Path, PathBuf};
 use std::{env, fs};
 use toml_edit::{DocumentMut, Item, TableLike};
 
-pub const APP: &str = "cherrust";
+pub const APP: &str = "cherrix";
+/// The name up to version 0.1.3.
+const OLD_APP: &str = "cherrust";
 
 #[derive(Clone, Serialize, Deserialize)]
 #[serde(default)]
@@ -323,6 +325,25 @@ pub fn state_dir() -> PathBuf {
     xdg("XDG_STATE_HOME", ".local/state")
 }
 
+/// Moves a folder of the time when the app was called cherrust to its new name,
+/// unless there is a new one already.
+fn take_over(new: &Path) -> Result<(), String> {
+    let old = new.with_file_name(OLD_APP);
+    if new.symlink_metadata().is_ok() {
+        return Ok(());
+    }
+    match fs::rename(&old, new) {
+        // None there, or another window was faster.
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(()),
+        Err(e) => Err(format!(
+            "cannot move {} to {}: {e}",
+            old.display(),
+            new.display()
+        )),
+        Ok(()) => Ok(()),
+    }
+}
+
 /// `Ok(None)` when the file does not exist.
 fn read_text(path: &Path) -> Result<Option<String>, String> {
     match fs::read_to_string(path) {
@@ -452,6 +473,9 @@ impl Config {
             writable: true,
             problems: Vec::new(),
         };
+        for folder in [&dir, &state_dir()] {
+            config.problems.extend(take_over(folder).err());
+        }
         for (name, text) in [("light", LIGHT), ("dark", DARK)] {
             let path = dir.join("themes").join(format!("{name}.json"));
             if !path.exists()

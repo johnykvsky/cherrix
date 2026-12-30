@@ -1,10 +1,10 @@
-use cherrust::core::doc::{Doc, Error, Found, Kind, Props, ROOT};
-use cherrust::core::{export, search};
+use cherrix::core::doc::{Doc, Error, Found, Kind, Props, ROOT};
+use cherrix::core::{export, search};
 use std::path::{Path, PathBuf};
 use std::{fs, process};
 
 fn tmp(name: &str) -> PathBuf {
-    let dir = std::env::temp_dir().join(format!("cherrust-test-{}", process::id()));
+    let dir = std::env::temp_dir().join(format!("cherrix-test-{}", process::id()));
     fs::create_dir_all(&dir).unwrap();
     let path = dir.join(name);
     let _ = fs::remove_file(&path);

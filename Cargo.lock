@@ -313,8 +313,8 @@ dependencies = [
 ]
 
 [[package]]
-name = "cherrust"
-version = "0.1.3"
+name = "cherrix"
+version = "0.1.4"
 dependencies = [
  "eframe",
  "egui",

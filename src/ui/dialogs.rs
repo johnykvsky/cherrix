@@ -3,8 +3,8 @@
 use super::App;
 use super::files::Pick;
 use super::save::Then;
-use cherrust::core::doc::{Kind, Props};
-use cherrust::core::search;
+use cherrix::core::doc::{Kind, Props};
+use cherrix::core::search;
 use eframe::egui::{
     Align, Button, ComboBox, Context, Grid, Id, Key, Layout, Modal, Popup, ScrollArea, TextEdit,
     TextStyle, Ui, vec2,

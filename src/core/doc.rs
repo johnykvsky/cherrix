@@ -1,4 +1,4 @@
-//! A cherrust document: an SQLite file (`.crb`) with a tree of text notes.
+//! A cherrix document: an SQLite file (`.crb`) with a tree of text notes.
 //!
 //! The tree is read on open, note texts on first use. Changes stay in memory
 //! until `save`, which writes only what changed, in one transaction.
@@ -71,10 +71,10 @@ impl std::fmt::Display for Error {
                 f,
                 "the note is not in the file; another program may have deleted it"
             ),
-            Error::NotADocument => write!(f, "not a cherrust document"),
+            Error::NotADocument => write!(f, "not a cherrix document"),
             Error::OwnFile => write!(f, "this file is the open document"),
             Error::NewerVersion => {
-                write!(f, "the document was made by a newer version of cherrust")
+                write!(f, "the document was made by a newer version of cherrix")
             }
         }
     }

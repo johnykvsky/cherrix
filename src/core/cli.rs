@@ -3,7 +3,7 @@
 use std::ffi::OsString;
 use std::path::PathBuf;
 
-pub const HELP: &str = "Usage: cherrust [FILE]
+pub const HELP: &str = "Usage: cherrix [FILE]
 
 Opens a document (.crb), or makes a new one if there is no such file.
 Without FILE, the last document is opened.

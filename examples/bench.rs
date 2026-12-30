@@ -1,7 +1,7 @@
 //! Builds a large document and times the core operations.
 //! cargo run --release --example bench -- /tmp/big.crb
-use cherrust::core::doc::{Doc, Kind, ROOT};
-use cherrust::core::search;
+use cherrix::core::doc::{Doc, Kind, ROOT};
+use cherrix::core::search;
 use std::time::Instant;
 
 fn main() {

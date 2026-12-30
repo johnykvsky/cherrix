@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.4
+
+### Changed
+- The app is now called **cherrix**; it was cherrust. Documents stay the same. The first start moves
+  `~/.config/cherrust` and `~/.local/state/cherrust` to the new name, and `make install` removes the
+  old program, menu entry, icon and file type.
+
 ## 0.1.3
 
 ### Fixed

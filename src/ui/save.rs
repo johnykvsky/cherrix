@@ -6,7 +6,7 @@ use super::dialogs::Answer;
 use super::files::{self, Pick};
 use super::recovery::RECOVERY_DELAY;
 use super::{App, CHECK_EVERY};
-use cherrust::core::doc::Error;
+use cherrix::core::doc::Error;
 use eframe::egui::ViewportCommand;
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};

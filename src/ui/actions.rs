@@ -4,8 +4,8 @@ use super::dialogs::Dialog;
 use super::files::{self, Pick};
 use super::save::Then;
 use super::{App, VERSION, edit, find, tree};
-use cherrust::core::config::{self, TreeIcons};
-use cherrust::core::doc::{Doc, ROOT};
+use cherrix::core::config::{self, TreeIcons};
+use cherrix::core::doc::{Doc, ROOT};
 use eframe::egui::{Event, Key, Popup};
 
 /// Actions whose keys only apply while the editor has focus.
@@ -185,7 +185,7 @@ impl App {
                 }
             }
             "about" => self.message(
-                &format!("cherrust {VERSION}"),
+                &format!("cherrix {VERSION}"),
                 "Plain text hierarchical notes. MIT license.",
             ),
             _ => unreachable!("action {name}"),

@@ -1,13 +1,13 @@
 [Desktop Entry]
 Type=Application
-Name=cherrust
+Name=cherrix
 GenericName=Note Taking
 Comment=Plain text hierarchical notes
-Exec=cherrust %f
-Icon=io.github.cherrust
+Exec=cherrix %f
+Icon=io.github.cherrix
 Categories=Utility;TextEditor;
-MimeType=application/x-cherrust;
+MimeType=application/x-cherrix;
 Keywords=notes;markdown;json;tree;
 StartupNotify=false
-StartupWMClass=io.github.cherrust
+StartupWMClass=io.github.cherrix
 Terminal=false

@@ -1,6 +1,6 @@
 //! Shortcuts from settings.toml, which are in GTK's notation.
 
-use cherrust::core::config::{SHORTCUTS, Settings, default_shortcut};
+use cherrix::core::config::{SHORTCUTS, Settings, default_shortcut};
 use eframe::egui::{Key, Modifiers};
 
 #[derive(Clone, Copy, Debug, PartialEq)]

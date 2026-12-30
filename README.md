@@ -1,22 +1,24 @@
-# cherrust
+# cherrix
 
 A fast, plain text, hierarchical note taking app for Linux, written in Rust with
 [egui](https://github.com/emilk/egui).
 
-[![CI](https://github.com/johnykvsky/cherrust/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/johnykvsky/cherrust/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjohnykvsky%2Fcherrust%2Fmain%2FCargo.toml&query=%24.package.version&label=version&color=brightgreen)](CHANGELOG.md)
+[![CI](https://github.com/johnykvsky/cherrix/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/johnykvsky/cherrix/actions/workflows/ci.yml)
+[![Version](https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjohnykvsky%2Fcherrix%2Fmain%2FCargo.toml&query=%24.package.version&label=version&color=brightgreen)](CHANGELOG.md)
 ![Rust](https://img.shields.io/badge/Rust-1.95%2B-orange?logo=rust)
 ![GUI](https://img.shields.io/badge/GUI-egui-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 Inspired by [CherryTree](https://github.com/giuspen/cherrytree), but deliberately much smaller:
 notes are **plain text, markdown or JSON**. There is no rich text, images, tables or syntax
-highlighting. cherrust is an independent project, not affiliated with CherryTree.
+highlighting. cherrix is an independent project, not affiliated with CherryTree.
 See [how the two differ](COMPARISON.md).
+
+Up to version 0.1.3 it was called cherrust.
 
 ---
 
-![Screenshot](cherrust.png)
+![Screenshot](cherrix.png)
 
 ## Features
 - Tree of notes with drag and drop, a trash, tags, read only notes and right click menu
@@ -29,9 +31,9 @@ See [how the two differ](COMPARISON.md).
 - Light and dark themes (or follow the system), settings and shortcuts in TOML
 - One SQLite file per document, optional autosave, crash recovery and automatic backups
 
-## Benchmark: cherrust and CherryTree
+## Benchmark: cherrix and CherryTree
 
-| | cherrust, 10 notes | CherryTree, 10 notes | cherrust, 5 000 notes | CherryTree, 5 000 notes |
+| | cherrix, 10 notes | CherryTree, 10 notes | cherrix, 5 000 notes | CherryTree, 5 000 notes |
 |---|---|---|---|---|
 | Window appears | **282 ms** | 348 ms | **274 ms** | 1180 ms |
 | CPU time, first 5 s | **350 ms** | 520 ms | **360 ms** | 1370 ms |
@@ -42,24 +44,24 @@ See [how the two differ](COMPARISON.md).
 
 The 5 000 note document is 60 MB.
 
-**These numbers are from cherrust 0.0.1, which used GTK 4.** They were not measured again since
+**These numbers are from cherrix 0.0.1, which used GTK 4.** They were not measured again since
 the move to egui. For what that changed, see [below](#gtk-and-egui).
 
-**How it was measured** (December 2026): cherrust 0.0.1 release build and CherryTree 1.7.2 from
+**How it was measured** (December 2026): cherrix 0.0.1 release build and CherryTree 1.7.2 from
 the distribution, on Manjaro Linux (Cinnamon, X11), AMD Ryzen 7 5800H. Medians of 10 alternating
 runs, with the same generated plain text content in `.crb` and `.ctb`, and a fresh temporary
 configuration. Memory and threads were read 5 seconds after start.
 
 **Read it with care:** these are warm starts; "window appears" can be slightly before the content
 is fully drawn; only startup and idle were compared, not typing, scrolling or searching; and
-CherryTree does far more than cherrust, so part of its cost pays for features left out here.
+CherryTree does far more than cherrix, so part of its cost pays for features left out here.
 
-cherrust's own storage and search on the same 60 MB document (`make bench`): loading the tree
+cherrix's own storage and search on the same 60 MB document (`make bench`): loading the tree
 5 ms, saving one changed note 0.3 ms, searching all notes about 65 ms.
 
 ### GTK and egui
 
-cherrust 0.0.5 (GTK 4) and 0.1.0 (egui) on the same computer, X11, default settings, medians of 3
+cherrix 0.0.5 (GTK 4) and 0.1.0 (egui) on the same computer, X11, default settings, medians of 3
 runs (December 2026):
 
 | | GTK 4 | egui |
@@ -78,14 +80,21 @@ It starts faster and needs fewer libraries, but uses more memory and is slower i
 
 ## Download
 
-[Releases](https://github.com/johnykvsky/cherrust/releases) have a build for x86-64, made on Ubuntu
+[Releases](https://github.com/johnykvsky/cherrix/releases) have a build for x86-64, made on Ubuntu
 24.04: it needs glibc 2.39 or newer, SQLite, and OpenGL. To install it for the current user, with
 `~/.local/bin` in your `PATH`:
 
 ```sh
-tar -xzf cherrust-*-linux-x86_64.tar.gz -C ~/.local --strip-components=1
+tar -xzf cherrix-*-linux-x86_64.tar.gz -C ~/.local --strip-components=1
 update-mime-database ~/.local/share/mime
 update-desktop-database ~/.local/share/applications
+```
+
+If you unpacked a version called cherrust before, remove it first:
+
+```sh
+rm -f ~/.local/bin/cherrust ~/.local/share/{applications/io.github.cherrust.desktop,mime/packages/io.github.cherrust.xml,icons/hicolor/scalable/apps/io.github.cherrust.svg}
+rm -rf ~/.local/share/licenses/cherrust
 ```
 
 ## Build and install
@@ -143,9 +152,9 @@ your desktop. Most desktops install both.
 ## Settings
 | Path | Content |
 |------|---------|
-| `~/.config/cherrust/settings.toml` | theme, fonts, editing options, autosave, backups, shortcuts |
-| `~/.config/cherrust/themes/*.json` | `light` and `dark` |
-| `~/.local/state/cherrust/` | window size, recent documents, expanded notes |
+| `~/.config/cherrix/settings.toml` | theme, fonts, editing options, autosave, backups, shortcuts |
+| `~/.config/cherrix/themes/*.json` | `light` and `dark` |
+| `~/.local/state/cherrix/` | window size, recent documents, expanded notes |
 
 | Setting | Values (default first) |
 |---------|------------------------|
@@ -167,7 +176,7 @@ at the start; the old file is left alone and can be deleted.
 A note's undo history has up to 100 steps, fewer for notes of more than 200 KB.
 
 ## Coming from CherryTree
-cherrust does not open CherryTree files. A separate script converts SQLite documents (`.ctb`);
+cherrix does not open CherryTree files. A separate script converts SQLite documents (`.ctb`);
 it needs only Python 3 and reads the original without changing it:
 
 ```sh

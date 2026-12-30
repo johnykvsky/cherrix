@@ -28,7 +28,7 @@ impl Window {
     fn new(name: &str) -> Window {
         static ALONE: Mutex<()> = Mutex::new(());
         let alone = ALONE.lock().unwrap_or_else(PoisonError::into_inner);
-        let base = std::env::temp_dir().join(format!("cherrust-ui-{}", std::process::id()));
+        let base = std::env::temp_dir().join(format!("cherrix-ui-{}", std::process::id()));
         // SAFETY: always the same values, and other tests do not use them.
         unsafe {
             std::env::set_var("XDG_CONFIG_HOME", base.join("config"));
@@ -659,6 +659,33 @@ fn settings_json_of_older_versions_is_taken_over() {
 
     fs::write(&old, r#"{"tab_width": 2}"#).unwrap();
     assert_eq!(Config::load().settings.tab_width, 7, "only once");
+}
+
+#[test]
+fn folders_of_the_old_name_are_taken_over() {
+    let _w = Window::new("old-name");
+    let folders = [config::config_dir(), config::state_dir()];
+    let old = folders.each_ref().map(|f| f.with_file_name("cherrust"));
+    for (folder, old) in folders.iter().zip(&old) {
+        let _ = fs::remove_dir_all(folder);
+        fs::create_dir_all(old).unwrap();
+    }
+    let settings = "# Mine.\ntheme = \"dark\"\ntab_width = 7\n";
+    fs::write(old[0].join("settings.toml"), settings).unwrap();
+    fs::write(old[1].join("recent.json"), r#"["/a/b.crb"]"#).unwrap();
+
+    let config = Config::load();
+    assert!(config.problems.is_empty(), "{:?}", config.problems);
+    assert_eq!(config.settings.tab_width, 7);
+    assert_eq!(config::recent(), [std::path::PathBuf::from("/a/b.crb")]);
+    let text = fs::read_to_string(folders[0].join("settings.toml")).unwrap();
+    assert_eq!(text, settings);
+    assert!(old.iter().all(|f| !f.exists()));
+
+    fs::create_dir_all(&old[0]).unwrap();
+    fs::write(old[0].join("settings.toml"), "tab_width = 2").unwrap();
+    assert_eq!(Config::load().settings.tab_width, 7, "only once");
+    assert!(old[0].exists(), "left alone");
 }
 
 #[test]

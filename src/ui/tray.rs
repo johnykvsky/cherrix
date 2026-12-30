@@ -42,7 +42,7 @@ mod linux {
             let online = Arc::new(AtomicBool::new(false));
             let (shown, ctx) = (online.clone(), ctx.clone());
             let look = Look {
-                id: "cherrust",
+                id: "cherrix",
                 title: title.into(),
                 detail: String::new(),
                 pictures: picture().into_iter().collect(),

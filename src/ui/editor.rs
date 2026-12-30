@@ -2,8 +2,8 @@
 
 use super::edit::{self, Edited};
 use super::theme::{self, Colors};
-use cherrust::core::config::Settings;
-use cherrust::core::doc::{Doc, Error, Kind};
+use cherrix::core::config::Settings;
+use cherrix::core::doc::{Doc, Error, Kind};
 use eframe::egui::text::{CCursor, CCursorRange, LayoutJob, LayoutSection, TextFormat};
 use eframe::egui::text_edit::TextEditState;
 use eframe::egui::util::undoer::{self, Undoer};

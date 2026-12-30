@@ -2,7 +2,7 @@
 
 use super::App;
 use super::edit::char_of;
-use cherrust::core::search::{self, Hit, Options};
+use cherrix::core::search::{self, Hit, Options};
 use eframe::egui::{
     Align, Button, Context, Id, Key, Layout, Modifiers, ScrollArea, TextEdit, Ui, vec2,
 };

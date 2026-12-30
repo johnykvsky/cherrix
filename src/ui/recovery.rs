@@ -2,7 +2,7 @@
 
 use super::App;
 use super::dialogs::Answer;
-use cherrust::core::doc::{Doc, Found, ROOT};
+use cherrix::core::doc::{Doc, Found, ROOT};
 use std::path::Path;
 use std::time::{Duration, Instant};
 
@@ -66,7 +66,7 @@ impl App {
                 self.recovery = Some(changes);
                 self.ask(
                     "Restore unsaved changes?",
-                    "cherrust stopped before these changes were saved.",
+                    "cherrix stopped before these changes were saved.",
                     vec![
                         ("Restore", Answer::Restore),
                         ("Discard", Answer::DiscardFound),

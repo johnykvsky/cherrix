@@ -1,6 +1,6 @@
 //! Fonts and colours from the settings and the JSON theme.
 
-use cherrust::core::config::{Settings, Theme};
+use cherrix::core::config::{Settings, Theme};
 use eframe::egui::{
     self, Color32, CornerRadius, FontData, FontDefinitions, FontFamily, FontId, Stroke, TextStyle,
 };

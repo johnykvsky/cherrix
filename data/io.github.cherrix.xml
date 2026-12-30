@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
-  <mime-type type="application/x-cherrust">
-    <comment>cherrust document</comment>
+  <mime-type type="application/x-cherrix">
+    <comment>cherrix document</comment>
     <!-- An SQLite file with our application_id at offset 68. -->
     <sub-class-of type="application/vnd.sqlite3"/>
-    <icon name="io.github.cherrust"/>
+    <icon name="io.github.cherrix"/>
     <glob pattern="*.crb" weight="60"/>
     <magic priority="60">
       <match type="string" offset="0" value="SQLite format 3">

@@ -1,7 +1,7 @@
 //! Line edits on plain strings. Positions are byte offsets, `a..b` is the
 //! selection. Each returns the new text and selection, or None for no change.
 
-use cherrust::core::lists::{self, Enter};
+use cherrix::core::lists::{self, Enter};
 
 pub type Edited = Option<(String, usize, usize)>;
 

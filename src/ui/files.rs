@@ -3,8 +3,8 @@
 use super::App;
 use super::dialogs::Answer;
 use super::save::Then;
-use cherrust::core::doc::ROOT;
-use cherrust::core::export;
+use cherrix::core::doc::ROOT;
+use cherrix::core::export;
 use eframe::egui::Context;
 use std::path::PathBuf;
 use std::sync::mpsc::{Receiver, TryRecvError, channel};
@@ -27,7 +27,7 @@ pub struct Picker {
 }
 
 pub fn documents() -> rfd::FileDialog {
-    rfd::FileDialog::new().add_filter("cherrust documents", &["crb"])
+    rfd::FileDialog::new().add_filter("cherrix documents", &["crb"])
 }
 
 impl Picker {
