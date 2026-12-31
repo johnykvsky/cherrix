@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Removed
+- Settings of cherrust, the old name of the app, are no longer taken over, and `make install` no longer
+  removes the old program.
+- The `settings.json` of versions up to 0.1.1 is no longer converted to `settings.toml`.
+
 ## 0.1.4
 
 ### Changed

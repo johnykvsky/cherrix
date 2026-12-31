@@ -10,9 +10,6 @@ BIN     = target/release/cherrix
 BINDIR  = $(DESTDIR)$(PREFIX)/bin
 DATADIR = $(DESTDIR)$(PREFIX)/share
 APPID   = io.github.cherrix
-# The names up to version 0.1.3.
-OLD_BIN   = cherrust
-OLD_APPID = io.github.cherrust
 APPDIR  = $(DATADIR)/applications
 MIMEDIR = $(DATADIR)/mime
 ICONDIR = $(DATADIR)/icons/hicolor
@@ -38,12 +35,6 @@ define refresh
 		if [ -f "$(ICONDIR)/icon-theme.cache" ]; then gtk-update-icon-cache -qtf "$(ICONDIR)"; fi; \
 		touch "$(ICONDIR)" 2>/dev/null; \
 	fi; true
-endef
-
-# Both versions would claim the .crb files.
-define remove_old
-	rm -f "$(BINDIR)/$(OLD_BIN)" "$(APPDIR)/$(OLD_APPID).desktop" \
-	      "$(ICONDIR)/scalable/apps/$(OLD_APPID).svg" "$(MIMEDIR)/packages/$(OLD_APPID).xml"
 endef
 
 .DEFAULT_GOAL := help
@@ -86,7 +77,6 @@ install: ## Build and install app, icon, menu entry and .crb file type
 	install -Dm644 data/$(APPID).xml "$(MIMEDIR)/packages/$(APPID).xml"
 	install -Dm644 data/$(APPID).desktop "$(APPDIR)/$(APPID).desktop"
 	sed -i 's|^Exec=cherrix|Exec=$(PREFIX)/bin/cherrix|' "$(APPDIR)/$(APPID).desktop"
-	$(remove_old)
 	$(refresh)
 
 uninstall: ## Remove the installed files (settings are kept)

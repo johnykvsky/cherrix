@@ -636,59 +636,6 @@ fn settings_stay_a_link_and_damaged_state_is_kept() {
 }
 
 #[test]
-fn settings_json_of_older_versions_is_taken_over() {
-    let mut w = Window::new("old-settings");
-    let dir = config::config_dir();
-    let (new, old) = (dir.join("settings.toml"), dir.join("settings.json"));
-    fs::remove_file(&new).unwrap();
-
-    fs::write(&old, "{oops").unwrap();
-    w.run("toggle-wrap");
-    assert_eq!(w.asks(), Some("Configuration problem, using defaults"));
-    assert!(!new.exists(), "it can still be repaired");
-    w.app.dialogs.clear();
-
-    let json = r#"{"theme": "light", "tab_width": 7}"#;
-    fs::write(&old, json).unwrap();
-    w.run("toggle-wrap");
-    assert_eq!(w.asks(), None);
-    let text = fs::read_to_string(&new).unwrap();
-    assert!(text.contains("theme = \"light\"") && text.contains("tab_width = 7"));
-    assert!(text.contains("line_wrap = false"), "{text}");
-    assert_eq!(fs::read_to_string(&old).unwrap(), json, "left alone");
-
-    fs::write(&old, r#"{"tab_width": 2}"#).unwrap();
-    assert_eq!(Config::load().settings.tab_width, 7, "only once");
-}
-
-#[test]
-fn folders_of_the_old_name_are_taken_over() {
-    let _w = Window::new("old-name");
-    let folders = [config::config_dir(), config::state_dir()];
-    let old = folders.each_ref().map(|f| f.with_file_name("cherrust"));
-    for (folder, old) in folders.iter().zip(&old) {
-        let _ = fs::remove_dir_all(folder);
-        fs::create_dir_all(old).unwrap();
-    }
-    let settings = "# Mine.\ntheme = \"dark\"\ntab_width = 7\n";
-    fs::write(old[0].join("settings.toml"), settings).unwrap();
-    fs::write(old[1].join("recent.json"), r#"["/a/b.crb"]"#).unwrap();
-
-    let config = Config::load();
-    assert!(config.problems.is_empty(), "{:?}", config.problems);
-    assert_eq!(config.settings.tab_width, 7);
-    assert_eq!(config::recent(), [std::path::PathBuf::from("/a/b.crb")]);
-    let text = fs::read_to_string(folders[0].join("settings.toml")).unwrap();
-    assert_eq!(text, settings);
-    assert!(old.iter().all(|f| !f.exists()));
-
-    fs::create_dir_all(&old[0]).unwrap();
-    fs::write(old[0].join("settings.toml"), "tab_width = 2").unwrap();
-    assert_eq!(Config::load().settings.tab_width, 7, "only once");
-    assert!(old[0].exists(), "left alone");
-}
-
-#[test]
 fn documents_with_any_name_are_remembered() {
     use std::os::unix::ffi::OsStringExt;
     let mut w = Window::new("odd-name");

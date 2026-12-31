@@ -11,8 +11,6 @@ use std::{env, fs};
 use toml_edit::{DocumentMut, Item, TableLike};
 
 pub const APP: &str = "cherrix";
-/// The name up to version 0.1.3.
-const OLD_APP: &str = "cherrust";
 
 #[derive(Clone, Serialize, Deserialize)]
 #[serde(default)]
@@ -325,25 +323,6 @@ pub fn state_dir() -> PathBuf {
     xdg("XDG_STATE_HOME", ".local/state")
 }
 
-/// Moves a folder of the time when the app was called cherrust to its new name,
-/// unless there is a new one already.
-fn take_over(new: &Path) -> Result<(), String> {
-    let old = new.with_file_name(OLD_APP);
-    if new.symlink_metadata().is_ok() {
-        return Ok(());
-    }
-    match fs::rename(&old, new) {
-        // None there, or another window was faster.
-        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(()),
-        Err(e) => Err(format!(
-            "cannot move {} to {}: {e}",
-            old.display(),
-            new.display()
-        )),
-        Ok(()) => Ok(()),
-    }
-}
-
 /// `Ok(None)` when the file does not exist.
 fn read_text(path: &Path) -> Result<Option<String>, String> {
     match fs::read_to_string(path) {
@@ -407,44 +386,15 @@ fn apply(file: &mut dyn TableLike, old: &dyn TableLike, new: &dyn TableLike) {
     }
 }
 
-/// The text of settings.toml with the values of a settings.json, which versions
-/// up to 0.1.1 used.
-fn from_json(json: &str) -> Result<String, String> {
-    let mut settings: Settings = serde_json::from_str(json).map_err(|e| e.to_string())?;
-    // Written by an older version, it may not list all actions.
-    for (action, key) in Settings::default().shortcuts {
-        settings.shortcuts.entry(action).or_insert(key);
-    }
-    let text = updated(TEMPLATE, &settings)?;
-
-    // Settings that this version does not know.
-    let mut other: BTreeMap<String, serde_json::Value> =
-        serde_json::from_str(json).map_err(|e| e.to_string())?;
-    let mut file: DocumentMut = text.parse().map_err(|e| format!("{e}"))?;
-    // TOML has no null.
-    other.retain(|key, value| !file.contains_key(key) && !value.is_null());
-    let other = toml_edit::ser::to_document(&other).map_err(|e| e.to_string())?;
-    for (key, value) in other.iter() {
-        file.insert(key, value.clone());
-    }
-    Ok(file.to_string())
-}
-
-/// Reads settings.toml. If there is none, it is made from the settings.json of
-/// an older version, which stays as it is, or from the defaults.
+/// Reads settings.toml. If there is none, it is made from the defaults.
 fn load_settings(dir: &Path) -> Result<Settings, String> {
     let path = dir.join("settings.toml");
     let problem = |e: String| format!("{}: {e}", path.display());
     let text = match read_text(&path)? {
         Some(text) => text,
         None => {
-            let old = dir.join("settings.json");
-            let text = match read_text(&old)? {
-                Some(json) => from_json(&json).map_err(|e| format!("{}: {e}", old.display()))?,
-                None => TEMPLATE.into(),
-            };
-            atomic_file::write(&path, text.as_bytes()).map_err(|e| problem(e.to_string()))?;
-            text
+            atomic_file::write(&path, TEMPLATE.as_bytes()).map_err(|e| problem(e.to_string()))?;
+            TEMPLATE.into()
         }
     };
     toml_edit::de::from_str(&text).map_err(|e| problem(e.to_string()))
@@ -473,9 +423,6 @@ impl Config {
             writable: true,
             problems: Vec::new(),
         };
-        for folder in [&dir, &state_dir()] {
-            config.problems.extend(take_over(folder).err());
-        }
         for (name, text) in [("light", LIGHT), ("dark", DARK)] {
             let path = dir.join("themes").join(format!("{name}.json"));
             if !path.exists()
@@ -681,23 +628,6 @@ mod tests {
             .replace("[1, 2]\n", "[1, 2]\nbackups = 7\n");
         assert_eq!(updated(text, &settings).unwrap(), expected);
         assert!(updated("oops", &settings).is_err());
-    }
-
-    #[test]
-    fn settings_of_older_versions_are_converted() {
-        let json = r#"{"theme": "light", "editor_font": "A \"b\" ż", "backups": 0,
-            "shortcuts": {"save": "F5", "mine": "F6"}, "newer": {"a": [1, 2]}, "nothing": null}"#;
-        let text = from_json(json).unwrap();
-        let s: Settings = toml_edit::de::from_str(&text).unwrap();
-        assert_eq!((s.theme.as_str(), s.backups), ("light", 0));
-        assert_eq!(s.editor_font, "A \"b\" ż");
-        assert_eq!(s.shortcuts["save"], "F5");
-        assert_eq!(s.shortcuts["mine"], "F6");
-        assert_eq!(s.shortcut("open"), "<Control>o");
-        let all: serde_json::Value = toml_edit::de::from_str(&text).unwrap();
-        assert_eq!(all["newer"], serde_json::json!({"a": [1, 2]}));
-        assert!(text.contains("# Number of backup copies"), "{text}");
-        assert!(from_json("{oops").is_err());
     }
 
     #[test]

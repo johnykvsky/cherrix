@@ -14,8 +14,6 @@ notes are **plain text, markdown or JSON**. There is no rich text, images, table
 highlighting. cherrix is an independent project, not affiliated with CherryTree.
 See [how the two differ](COMPARISON.md).
 
-Up to version 0.1.3 it was called cherrust.
-
 ---
 
 ![Screenshot](cherrix.png)
@@ -90,13 +88,6 @@ update-mime-database ~/.local/share/mime
 update-desktop-database ~/.local/share/applications
 ```
 
-If you unpacked a version called cherrust before, remove it first:
-
-```sh
-rm -f ~/.local/bin/cherrust ~/.local/share/{applications/io.github.cherrust.desktop,mime/packages/io.github.cherrust.xml,icons/hicolor/scalable/apps/io.github.cherrust.svg}
-rm -rf ~/.local/share/licenses/cherrust
-```
-
 ## Build and install
 
 Needs Rust 1.95 or newer and SQLite, and OpenGL to run. Developed and tested on Manjaro with X11
@@ -169,9 +160,6 @@ your desktop. Most desktops install both.
 Edits to the file apply at the next start, or when you toggle a view option. Shortcuts are written
 as `"<Control>s"` or `"Ctrl+S"`; one that makes no sense is reported, and the default used. The file
 may be a link, for example to your dotfiles. The app keeps your comments in it.
-
-Versions up to 0.1.1 used `settings.json`. If there is no `settings.toml`, it is made from that file
-at the start; the old file is left alone and can be deleted.
 
 A note's undo history has up to 100 steps, fewer for notes of more than 200 KB.
 
